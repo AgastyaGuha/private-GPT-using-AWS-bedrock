@@ -1,6 +1,4 @@
-// Replace this with your API Gateway endpoint after deployment
-// You'll get this URL from Terraform output after running: terraform output api_url
-const API_ENDPOINT = 'https://zh32vlog41.execute-api.us-east-1.amazonaws.com/prod/query';
+const API_ENDPOINT = 'https://v1llams75m.execute-api.ap-south-1.amazonaws.com/prod/query';
 
 function addMessage(content, type = 'assistant', citations = null) {
     const messagesDiv = document.getElementById('chatMessages');
@@ -49,13 +47,11 @@ async function sendQuery() {
         return;
     }
     
-    // Check if API endpoint is configured
     if (API_ENDPOINT.includes('YOUR_API_ENDPOINT_HERE')) {
         addMessage('Please configure your API endpoint in app.js after deploying the infrastructure.', 'error');
         return;
     }
     
-    // Add user message
     addMessage(query, 'user');
     input.value = '';
     
@@ -97,7 +93,6 @@ function setQuery(text) {
     document.getElementById('queryInput').focus();
 }
 
-// Allow Enter to send (Shift+Enter for new line)
 document.getElementById('queryInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
@@ -105,7 +100,6 @@ document.getElementById('queryInput').addEventListener('keydown', function(e) {
     }
 });
 
-// Welcome message
 window.addEventListener('load', function() {
     addMessage('Hello! I\'m your AWS Solutions Architect Professional (SAP-C02) exam assistant. Ask me anything about the exam!', 'assistant');
 });

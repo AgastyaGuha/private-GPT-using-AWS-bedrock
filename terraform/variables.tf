@@ -1,23 +1,16 @@
 variable "aws_region" {
-  description = "AWS region"
+  description = "AWS region for deployment"
   type        = string
-  default     = "us-east-1"
-}
-
-variable "project_name" {
-  description = "Project name for resource naming"
-  type        = string
-  default     = "private-gpt"
+  default     = "ap-south-1"
 }
 
 variable "knowledge_base_id" {
-  description = "AWS Bedrock Knowledge Base ID"
+  description = "Amazon Bedrock managed Knowledge Base ID"
   type        = string
-  default     = "8MXJ065B7G"  # Replace with your actual Knowledge Base ID
 }
 
-variable "bedrock_model_id" {
-  description = "Bedrock model ARN to use for generation"
+variable "model_id" {
+  description = "Amazon Bedrock model or inference profile ID for Converse"
   type        = string
-  default     = "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0"
+  default     = "apac.amazon.nova-lite-v1:0"
 }
